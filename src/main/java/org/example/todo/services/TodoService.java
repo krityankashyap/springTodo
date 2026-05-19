@@ -1,8 +1,7 @@
 package org.example.todo.services;
 
-import lombok.AllArgsConstructor;
-import lombok.NoArgsConstructor;
-import org.example.todo.repositories.TodoRepository;
+import org.example.todo.repositories.ITodoRepository;
+import org.example.todo.repositories.InMemoryTodoRepository;
 import org.example.todo.schema.Todo;
 import org.springframework.stereotype.Service;
 
@@ -11,15 +10,15 @@ import java.util.List;
 @Service
 public class TodoService {
 
-    private TodoRepository todoRepository;
+    private ITodoRepository iTodoRepository;
 
-    public TodoService(TodoRepository todoRepository){
-        this.todoRepository= todoRepository;
+    public TodoService(ITodoRepository _itodoRepository){
+        this.iTodoRepository= _itodoRepository;
     }
 
     public List<Todo> getAllTodos(){
         // some algo..
 
-        return todoRepository.findAll();
+        return iTodoRepository.findAll();
     }
 }
